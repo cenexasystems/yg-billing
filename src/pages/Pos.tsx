@@ -834,9 +834,11 @@ export default function Pos(props: PosProps = {}) {
           // 2. Otherwise update standard products table
           const realDbId = toProductId(item.parentProductId || item.id)
           if (realDbId) {
+            // Christmas bills can be at the wholesale price: update that one, not the retail price
+            const priceField = branch === 'pos3' && item.priceMode === 'wholesale' ? 'wholesale_price' : 'price'
             const { error: prodErr } = await supabase
               .from('products')
-              .update({ price: parsedPrice })
+              .update({ [priceField]: parsedPrice })
               .eq('id', realDbId)
               .eq('branch', branch)
             if (prodErr) throw prodErr
@@ -1736,15 +1738,15 @@ export default function Pos(props: PosProps = {}) {
                         <div className="mt-1.5 flex items-center gap-2">
                           <button
                             type="button"
-                            onClick={() => { if (!(branch === 'pos3' && item.source !== 'manual' && item.category !== 'Unregistered')) handleOpenPriceEdit(item) }}
+                            onClick={() => handleOpenPriceEdit(item)}
                             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FBF9F4] hover:bg-[#F5EEDB] border border-[#E8D399]/70 hover:border-[#D4AF37] text-[12px] text-[#374151] transition-all cursor-pointer active:scale-95"
-                            title={(branch === 'pos3' && item.source !== 'manual' && item.category !== 'Unregistered') ? undefined : 'Tap to change unit price'}
+                            title="Tap to change unit price"
                           >
                             <span className="text-gray-500 font-medium">Rate:</span>
                             <span className="font-bold text-[#111111]">
                               ₹{Number(item.basePrice || 0).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
                             </span>
-                            {!(branch === 'pos3' && item.source !== 'manual' && item.category !== 'Unregistered') && <Edit2 size={11} className="text-[#B48811]" />}
+                            <Edit2 size={11} className="text-[#B48811]" />
                           </button>
                         </div>
                       </div>
@@ -1829,14 +1831,14 @@ export default function Pos(props: PosProps = {}) {
                     <div className="flex items-center justify-end px-2 py-1 text-right">
                       <button
                         type="button"
-                        onClick={() => { if (!(branch === 'pos3' && item.source !== 'manual' && item.category !== 'Unregistered')) handleOpenPriceEdit(item) }}
+                        onClick={() => handleOpenPriceEdit(item)}
                         className="group flex items-center justify-end gap-1.5 px-2.5 py-1.5 rounded-lg border border-transparent hover:border-[#D4AF37]/50 hover:bg-[#D4AF37]/10 transition-all text-right cursor-pointer"
-                        title={(branch === 'pos3' && item.source !== 'manual' && item.category !== 'Unregistered') ? undefined : 'Click to edit price'}
+                        title="Click to edit price"
                       >
                         <span className="text-[13px] font-black text-[#111111] group-hover:text-[#B48811] tracking-tight">
                           ₹{Number(item.basePrice || 0).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
                         </span>
-                        {!(branch === 'pos3' && item.source !== 'manual' && item.category !== 'Unregistered') && <Edit2 size={12} className="text-gray-400 group-hover:text-[#B48811] transition-colors shrink-0" />}
+                        <Edit2 size={12} className="text-gray-400 group-hover:text-[#B48811] transition-colors shrink-0" />
                       </button>
                     </div>
 
