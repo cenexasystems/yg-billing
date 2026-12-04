@@ -64,6 +64,7 @@ import BranchHub from '../components/dashboard/BranchHub'
 import BusinessOverview from '../components/dashboard/BusinessOverview'
 import StaffMemberships from '../components/dashboard/StaffMemberships'
 import StoreSettingsView from '../components/dashboard/StoreSettingsView'
+import CustomersView from '../components/dashboard/CustomersView'
 import AdvanceOrders from './AdvanceOrders'
 import { cancelAdvanceOrderByCompletedOrderId, type AdvanceOrder } from '../services/advanceOrderService'
 import { InventoryTable } from '../components/inventory/InventoryTable'
@@ -110,7 +111,7 @@ type DashboardCoupon = {
 }
 export type TabKey = 'overview' | 'whatsapp' | 'pos_analytics' | 'billing' | 'advance_orders' | 'inventory' | 'expenses' | 'products' | 'categories' | 'coupons' | 'users' | 'history'
   | 'branch_hub' | 'business_overview' | 'cross_branch_sales' | 'consolidated_stock' | 'staff_memberships' | 'business_reports' | 'barcode_hub'
-  | 'attendance' | 'store_settings'
+  | 'attendance' | 'store_settings' | 'customers'
 const GLOBAL_TABS: TabKey[] = ['business_overview', 'staff_memberships']
 // Pages removed from the admin panel — old links / bookmarks fall back to a live page
 const ADMIN_REMOVED_TABS: TabKey[] = ['branch_hub', 'categories', 'attendance', 'barcode_hub', 'cross_branch_sales', 'consolidated_stock', 'business_reports']
@@ -1963,6 +1964,7 @@ ${pdfUrl}`
         { id: 'expenses',       icon: <Receipt size={18} />,      label: 'Expenses Ledger' },
         { id: 'advance_orders', icon: <FileText size={18} />,     label: 'Advance & Custom Orders' },
         { id: 'history',        icon: <List size={18} />,         label: 'Order History' },
+        { id: 'customers',      icon: <Users size={18} />,        label: 'Customers' },
         { id: 'pos_analytics',  icon: <BarChart2 size={18} />,    label: 'Analytics Dashboard' },
         { id: 'coupons',        icon: <Box size={18} />,          label: 'Coupons' },
         { id: 'store_settings', icon: <SlidersHorizontal size={18} />, label: 'Store Settings' },
@@ -2180,6 +2182,7 @@ ${pdfUrl}`
         {tab === 'business_overview' && <BusinessOverview onNavigate={handleTabClick} />}
         {tab === 'staff_memberships' && <StaffMemberships />}
         {tab === 'store_settings' && <StoreSettingsView />}
+        {tab === 'customers' && role === 'admin' && <CustomersView />}
 
         {/* ΓöÇΓöÇ ANALYTICS TAB ΓöÇΓöÇ */}
 
